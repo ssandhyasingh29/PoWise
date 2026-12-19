@@ -1,0 +1,64 @@
+services:
+
+  # Redis: Background job queue
+  redis:
+    image: redis:7-alpine
+    container_name: powise-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # Backend: Express API
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: powise-backend
+    env_file:
+      - ./backend/.env.docker
+    environment:
+      REDIS_URL: redis://redis:6379
+    ports:
+      - "5001:5001"
+    volumes:
+      - ./backend/uploads:/app/uploads
+    depends_on:
+      redis:
+        condition: service_healthy
+
+  # Worker: Processes uploaded invoices
+  worker:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: powise-worker
+    command: ["npm", "run", "worker"]
+    env_file:
+      - ./backend/.env.docker
+    environment:
+      REDIS_URL: redis://redis:6379
+    volumes:
+      - ./backend/uploads:/app/uploads
+    depends_on:
+      redis:
+        condition: service_healthy
+
+  # Frontend: React application
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: powise-frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+
+volumes:
+  redis_data:

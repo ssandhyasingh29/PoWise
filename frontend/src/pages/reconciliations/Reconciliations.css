@@ -1,0 +1,663 @@
+.reconciliations-page {
+  width: 100%;
+  padding-bottom: 35px;
+  color: #25243a;
+}
+
+/* Heading */
+
+.recon-heading,
+.recon-table-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.recon-heading {
+  margin-bottom: 27px;
+}
+
+.recon-eyebrow {
+  display: block;
+  color: #8b70c7;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 1.5px;
+  margin-bottom: 8px;
+}
+
+.recon-heading h1 {
+  font-size: 29px;
+  font-weight: 750;
+  margin: 0;
+}
+
+.recon-heading p,
+.recon-table-header p {
+  color: #88869a;
+  font-size: 13px;
+  margin: 7px 0 0;
+}
+
+.recon-refresh-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 16px;
+  background: white;
+  border: 1px solid #e9e6f0;
+  color: #66617c;
+  border-radius: 9px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.recon-refresh-button:hover {
+  background: #f8f5ff;
+  color: #7657b7;
+}
+
+.recon-refresh-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Notifications */
+
+.recon-message,
+.recon-error {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 15px;
+  border-radius: 9px;
+  font-size: 13px;
+  margin-bottom: 18px;
+}
+
+.recon-message {
+  background: #ecf9f1;
+  color: #27834c;
+  border: 1px solid #d5efdf;
+}
+
+.recon-error {
+  background: #fff0f0;
+  color: #c34b4b;
+  border: 1px solid #f6dada;
+}
+
+.recon-message span,
+.recon-error span {
+  flex: 1;
+}
+
+.recon-message button,
+.recon-error button {
+  border: none;
+  background: transparent;
+  color: inherit;
+  display: flex;
+  cursor: pointer;
+}
+
+/* Summary */
+
+.recon-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.recon-summary-card {
+  background: white;
+  border: 1px solid #efedf3;
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  box-shadow: 0 3px 12px rgba(40, 30, 70, 0.025);
+}
+
+.recon-summary-icon {
+  width: 47px;
+  height: 47px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 11px;
+}
+
+.recon-summary-icon.purple {
+  background: #f1ebff;
+  color: #8964cf;
+}
+
+.recon-summary-icon.green {
+  background: #eaf8ef;
+  color: #3caa68;
+}
+
+.recon-summary-icon.orange {
+  background: #fff4e5;
+  color: #e69a37;
+}
+
+.recon-summary-card p {
+  font-size: 12px;
+  color: #89869b;
+  margin: 0 0 6px;
+}
+
+.recon-summary-card h2 {
+  font-size: 23px;
+  margin: 0;
+  font-weight: 750;
+}
+
+/* Table Card */
+
+.recon-table-card {
+  background: white;
+  border: 1px solid #efedf3;
+  border-radius: 13px;
+  padding: 23px;
+  margin-bottom: 23px;
+  box-shadow: 0 3px 12px rgba(40, 30, 70, 0.025);
+}
+
+.recon-table-header {
+  margin-bottom: 20px;
+}
+
+.recon-table-header h2 {
+  font-size: 17px;
+  margin: 0;
+  font-weight: 700;
+}
+
+/* Filters */
+
+.recon-filters {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 19px;
+}
+
+.recon-search {
+  height: 43px;
+  flex: 1;
+  border: 1px solid #eae7ef;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 13px;
+  color: #9691a5;
+}
+
+.recon-search:focus-within {
+  border-color: #a58bd2;
+}
+
+.recon-search input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 12px;
+  color: #373247;
+}
+
+.recon-search input::placeholder {
+  color: #a29eaf;
+}
+
+.recon-filters select {
+  height: 43px;
+  min-width: 155px;
+  padding: 0 12px;
+  border: 1px solid #eae7ef;
+  border-radius: 8px;
+  outline: none;
+  background: white;
+  color: #625e70;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+/* Table */
+
+.recon-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.recon-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 760px;
+}
+
+.recon-table thead {
+  background: #faf9fc;
+}
+
+.recon-table th {
+  color: #9691a3;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 0.6px;
+  text-align: left;
+  padding: 14px 13px;
+  white-space: nowrap;
+}
+
+.recon-table td {
+  padding: 15px 13px;
+  border-bottom: 1px solid #f0eef3;
+  font-size: 12px;
+  color: #625e70;
+  white-space: nowrap;
+}
+
+.recon-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.recon-table tbody tr:hover {
+  background: #fdfcff;
+}
+
+.recon-invoice-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.recon-invoice-cell strong {
+  color: #3b354b;
+  font-size: 12px;
+}
+
+.recon-file-icon {
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: #f2edfc;
+  color: #8967c7;
+}
+
+.recon-amount {
+  color: #393449 !important;
+  font-weight: 650;
+}
+
+/* Status */
+
+.recon-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 20px;
+  padding: 6px 10px;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.recon-success {
+  background: #e9f7ee;
+  color: #27864b;
+}
+
+.recon-danger {
+  background: #fff0f0;
+  color: #ca4e4e;
+}
+
+.recon-warning {
+  background: #fff5e7;
+  color: #c18732;
+}
+
+.recon-neutral {
+  background: #f1eff5;
+  color: #777185;
+}
+
+/* Run Button */
+
+.recon-run-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 91px;
+  padding: 8px 11px;
+  border: 1px solid #e6def3;
+  border-radius: 8px;
+  background: #f7f3ff;
+  color: #7958b9;
+  font-size: 11px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.recon-run-button:hover:not(:disabled) {
+  background: #eee6ff;
+  border-color: #cfc0eb;
+}
+
+.recon-run-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Empty and Loading State */
+
+.recon-state {
+  height: 175px;
+  text-align: center;
+  color: #9a95a9 !important;
+}
+
+.recon-state svg {
+  display: block;
+  margin: 0 auto 10px;
+}
+
+.recon-state strong,
+.recon-state span {
+  display: block;
+  margin-top: 6px;
+}
+
+.recon-state strong {
+  color: #514c60;
+  font-size: 13px;
+}
+
+.recon-state span {
+  font-size: 11px;
+}
+
+.recon-table-footer {
+  border-top: 1px solid #f0eef3;
+  padding-top: 14px;
+  margin-top: 5px;
+  color: #9994a6;
+  font-size: 11px;
+}
+
+/* Result Modal */
+
+.recon-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(32, 25, 47, 0.48);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.recon-result-modal {
+  width: 100%;
+  max-width: 650px;
+  max-height: 88vh;
+  overflow-y: auto;
+  background: white;
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: 0 15px 55px rgba(30, 20, 50, 0.18);
+}
+
+.recon-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  border-bottom: 1px solid #efedf3;
+  padding-bottom: 17px;
+}
+
+.recon-modal-header h2 {
+  margin: 0;
+  font-size: 20px;
+  color: #393448;
+}
+
+.recon-modal-header button {
+  border: none;
+  background: transparent;
+  color: #858093;
+  cursor: pointer;
+}
+
+.recon-result-status {
+  padding: 19px 0;
+  border-bottom: 1px solid #efedf3;
+}
+
+.recon-result-status p {
+  color: #777185;
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 12px 0 0;
+}
+
+/* Result Sections */
+
+.recon-result-section {
+  margin-top: 23px;
+}
+
+.recon-result-section h3 {
+  font-size: 14px;
+  font-weight: 700;
+  color: #393448;
+  margin: 0 0 14px;
+}
+
+.recon-financial-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.recon-financial-grid > div {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 14px;
+  border: 1px solid #efedf3;
+  border-radius: 9px;
+  background: #faf9fc;
+}
+
+.recon-financial-grid span {
+  color: #89869b;
+  font-size: 11px;
+}
+
+.recon-financial-grid strong {
+  color: #393448;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+/* Flags */
+
+.recon-flags {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.recon-flag-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 9px;
+  font-size: 12px;
+}
+
+.recon-flag-item span {
+  flex: 1;
+}
+
+.recon-flag-item strong {
+  font-size: 11px;
+}
+
+.flag-success {
+  background: #eff9f2;
+  color: #27864b;
+}
+
+.flag-error {
+  background: #fff1f1;
+  color: #c34b4b;
+}
+
+/* Issues */
+
+.recon-issues {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.recon-issue {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 13px;
+  border: 1px solid #f2dfc3;
+  border-radius: 9px;
+  background: #fffbf3;
+  color: #b17a2c;
+}
+
+.recon-issue svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.recon-issue strong {
+  font-size: 12px;
+}
+
+.recon-issue p {
+  margin: 5px 0 0;
+  color: #81745f;
+  font-size: 11px;
+  line-height: 1.6;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.recon-no-issues {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 9px;
+  background: #eff9f2;
+  color: #27864b;
+  font-size: 12px;
+}
+
+/* Modal Footer */
+
+.recon-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 25px;
+  padding-top: 17px;
+  border-top: 1px solid #efedf3;
+}
+
+.recon-close-button {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  background: #8562c5;
+  color: white;
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.recon-close-button:hover {
+  background: #704bb4;
+}
+
+/* Animation */
+
+.recon-spin {
+  animation: reconSpin 1s linear infinite;
+}
+
+@keyframes reconSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Responsive */
+
+@media (max-width: 850px) {
+  .recon-summary {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .recon-heading {
+    align-items: flex-start;
+  }
+
+  .recon-heading h1 {
+    font-size: 25px;
+  }
+
+  .recon-summary {
+    grid-template-columns: 1fr;
+    gap: 11px;
+  }
+
+  .recon-table-card {
+    padding: 16px;
+  }
+
+  .recon-filters {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .recon-filters select {
+    width: 100%;
+  }
+
+  .recon-result-modal {
+    padding: 17px;
+  }
+
+  .recon-financial-grid {
+    grid-template-columns: 1fr;
+  }
+}

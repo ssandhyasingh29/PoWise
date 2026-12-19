@@ -1,0 +1,49 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Generated files
+frontend/dist/
+backend/generated/
+
+# Uploaded invoices and test files
+backend/uploads/
+PoWise_test_supplier_invoice.pdf
+
+# Database backups
+*.dump
+*.backup
+
+# ZIP archives and temporary backups
+*.zip
+*-backup/
+phase*-backup/
+powise-phase1/
+
+# Logs
+*.log
+npm-debug.log*
+
+# macOS files
+.DS_Store
+
+# Temporary files
+*.tmp
+
+# Prisma AI coding assistant files
+backend/.agents/
+backend/.claude/
+backend/.windsurf/
+backend/skills-lock.json
+
+# Development backup files
+backend/src/app.js.before-search-fix
+backend/src/app.js.search-backup
+frontend/src/components/layout/Topbar.backup.jsx
