@@ -25,4 +25,4 @@ RUN DATABASE_URL="postgresql://user:password@localhost:5432/powise" \
 EXPOSE 5001
 
 # 10. Start the backend
-CMD ["npm", "start"]
+CMD ["sh", "-c", "node src/workers/invoice.worker.js & exec node src/server.js"]
