@@ -1,31 +1,36 @@
 import { useState } from "react";
-import { Outlet, useLocation } from "react-router-dom";
+import { Outlet } from "react-router-dom";
 
 import Sidebar from "../components/layout/Sidebar";
 import Topbar from "../components/layout/Topbar";
-
 import "./MainLayout.css";
 
 function MainLayout() {
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  const location = useLocation();
-
   const toggleSidebar = () => {
     if (window.innerWidth <= 768) {
-      setMobileOpen((prev) => !prev);
+      setMobileOpen((previous) => !previous);
     } else {
-      setCollapsed((prev) => !prev);
+      setCollapsed((previous) => !previous);
     }
   };
 
-  const closeMobile = () => {
-    setMobileOpen(false);
-  };
+  const closeMobile = () => setMobileOpen(false);
 
   return (
-    <div className={`app-layout ${collapsed ? "sidebar-collapsed" : ""}`}>
+    <div
+      className={`app-layout ${
+        collapsed ? "sidebar-collapsed" : ""
+      }`}
+    >
+      <Sidebar
+        collapsed={collapsed}
+        toggleSidebar={() => setCollapsed((previous) => !previous)}
+        mobileOpen={mobileOpen}
+        closeMobile={closeMobile}
+      />
 
       {mobileOpen && (
         <div
@@ -34,26 +39,13 @@ function MainLayout() {
         />
       )}
 
-      <Sidebar
-        collapsed={collapsed}
-        toggleSidebar={() => setCollapsed((prev) => !prev)}
-        mobileOpen={mobileOpen}
-        closeMobile={closeMobile}
-      />
-
       <div className="main-wrapper">
+        <Topbar toggleSidebar={toggleSidebar} />
 
-        <Topbar
-          toggleSidebar={toggleSidebar}
-          collapsed={collapsed}
-        />
-
-        <main className="page-content" key={location.pathname}>
+        <main className="page-content">
           <Outlet />
         </main>
-
       </div>
-
     </div>
   );
 }

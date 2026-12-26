@@ -2,6 +2,7 @@ import { Routes, Route, Navigate } from "react-router-dom";
 
 import Login from "./pages/auth/Login";
 import Register from "./pages/auth/Register";
+import JoinOrganization from "./pages/auth/JoinOrganization";
 import PlaceholderPage from "./pages/PlaceholderPage";
 import Suppliers from "./pages/suppliers/Suppliers";
 
@@ -28,6 +29,8 @@ function App() {
       <Route path="/login" element={<Login />} />
 
       <Route path="/register" element={<Register />} />
+
+      <Route path="/join" element={<JoinOrganization />} />
 
       <Route
         element={

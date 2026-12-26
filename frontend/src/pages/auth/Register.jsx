@@ -1,426 +1,121 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-
-import {
-  Building2,
-  User,
-  Mail,
-  Lock,
-  Eye,
-  EyeOff,
-  ArrowRight,
-  ShieldCheck,
-  CheckCircle2,
-} from "lucide-react";
-
+import { Building2, User, Mail, Lock, ShieldCheck, CheckCircle2, Search } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
+import api from "../../services/api";
 
-function Register() {
+const inputClass = "mt-1 w-full rounded-xl border border-slate-200 px-4 py-3 outline-none transition focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100";
+
+export default function Register() {
   const navigate = useNavigate();
   const { register } = useAuth();
-
-  const [showPassword, setShowPassword] = useState(false);
-  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
-
-  const [loading, setLoading] = useState(false);
+  const [form, setForm] = useState({ name: "", email: "", password: "", confirmPassword: "", organizationName: "", gstin: "" });
+  const [checking, setChecking] = useState(false);
+  const [checked, setChecked] = useState(false);
+  const [companyMessage, setCompanyMessage] = useState("");
+  const [companyError, setCompanyError] = useState("");
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
 
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    password: "",
-    confirmPassword: "",
-    organizationName: "",
-  });
+  const update = (event) => {
+    setForm((current) => ({ ...current, [event.target.name]: event.target.value }));
+    if (event.target.name === "gstin") {
+      setChecked(false);
+      setCompanyMessage("");
+      setCompanyError("");
+    }
+    setError("");
+  };
 
-  // Handle input changes
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-
-    setFormData((previousData) => ({
-      ...previousData,
-      [name]: value,
-    }));
-
-    if (error) {
-      setError("");
+  const checkCompany = async () => {
+    setChecking(true);
+    setChecked(false);
+    setCompanyMessage("");
+    setCompanyError("");
+    try {
+      const { data } = await api.post("/auth/check-organization", { gstin: form.gstin.trim().toUpperCase() });
+      setChecked(true);
+      if (data.exists) {
+        setCompanyError(data.message);
+      } else {
+        setCompanyMessage("GSTIN format accepted and not currently registered on PoWise. This is a PoWise database check only, not official GST verification.");
+      }
+    } catch (err) {
+      setCompanyError(err.response?.data?.message || "Please check the GSTIN format and try again.");
+    } finally {
+      setChecking(false);
     }
   };
 
-  // Handle registration
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-
-    if (formData.password !== formData.confirmPassword) {
-      setError("Passwords do not match.");
-      return;
-    }
-
+  const submit = async (event) => {
+    event.preventDefault();
+    setError("");
+    if (form.password !== form.confirmPassword) return setError("Passwords do not match.");
+    if (!checked || companyError) return setError("Please check your GSTIN before continuing.");
+    setLoading(true);
     try {
-      setLoading(true);
-      setError("");
-
-      // Remove confirmPassword before sending data to backend
-      const { confirmPassword, ...registrationData } = formData;
-
-      // Call registration function from AuthContext
-      await register(registrationData);
-
-      // Redirect after successful registration
+      const { confirmPassword, ...payload } = form;
+      await register({ ...payload, gstin: payload.gstin.trim().toUpperCase() });
       navigate("/dashboard", { replace: true });
-
     } catch (err) {
-      setError(
-        err.response?.data?.message ||
-        "Registration failed. Please try again."
-      );
-
+      setError(err.response?.data?.message || "Registration failed. Please try again.");
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 flex">
-
-      {/* LEFT SECTION */}
-
-      <div className="hidden lg:flex lg:w-1/2 bg-indigo-950 text-white p-14 flex-col justify-between">
-
-        <div className="flex items-center gap-3">
-          <div className="bg-indigo-500 p-2 rounded-xl">
-            <Building2 size={25} />
-          </div>
-
-          <span className="text-2xl font-bold">
-            PoWise
-          </span>
-        </div>
-
+    <div className="flex min-h-screen bg-slate-50">
+      <aside className="hidden w-1/2 flex-col justify-between bg-indigo-950 p-14 text-white lg:flex">
+        <div className="flex items-center gap-3"><Building2 size={28}/><span className="text-2xl font-bold">PoWise</span></div>
         <div className="max-w-lg">
-
-          <div className="inline-flex items-center gap-2 bg-white/10 px-4 py-2 rounded-full text-sm text-indigo-200 mb-8">
-            <ShieldCheck size={17} />
-            Procurement Made Intelligent
-          </div>
-
-          <h1 className="text-5xl font-bold leading-tight">
-            Take control of your
-            <span className="text-indigo-400">
-              {" "}procurement.
-            </span>
-          </h1>
-
-          <p className="text-indigo-200 mt-6 text-lg leading-8">
-            Bring your suppliers, purchase orders,
-            goods receipts and invoices together
-            in one intelligent workspace.
-          </p>
-
-          <div className="mt-12 space-y-5">
-
-            {[
-              "Centralized supplier management",
-              "AI-powered invoice extraction",
-              "Automated three-way reconciliation",
-              "Smart approval workflows",
-            ].map((feature) => (
-              <div
-                key={feature}
-                className="flex items-center gap-3"
-              >
-                <CheckCircle2
-                  size={21}
-                  className="text-indigo-400"
-                />
-
-                <span className="text-indigo-100">
-                  {feature}
-                </span>
-              </div>
-            ))}
-
-          </div>
-
+          <div className="mb-8 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm text-indigo-200"><ShieldCheck size={17}/> Procurement Made Intelligent</div>
+          <h1 className="text-5xl font-bold leading-tight">Create your organization's intelligent procurement workspace.</h1>
+          <p className="mt-6 text-lg leading-8 text-indigo-200">The first authorized user becomes the organization administrator. Existing organizations join through their company link.</p>
+          <div className="mt-10 space-y-4">{["AI-powered invoice extraction", "Three-way reconciliation", "Controlled team access", "Human approval workflows"].map((item) => <div key={item} className="flex items-center gap-3"><CheckCircle2 className="text-indigo-400"/><span>{item}</span></div>)}</div>
         </div>
+        <p className="text-sm text-indigo-300">© 2026 PoWise</p>
+      </aside>
 
-        <p className="text-indigo-300 text-sm">
-          © 2026 PoWise. All rights reserved.
-        </p>
-
-      </div>
-
-      {/* RIGHT SECTION */}
-
-      <div className="flex-1 flex items-center justify-center p-6 py-12">
-
-        <div className="w-full max-w-md">
-
-          {/* Mobile Logo */}
-
-          <div className="lg:hidden flex items-center justify-center gap-2 mb-9">
-
-            <Building2
-              className="text-indigo-600"
-              size={30}
-            />
-
-            <span className="text-2xl font-bold text-slate-900">
-              PoWise
-            </span>
-
-          </div>
-
-          {/* Heading */}
-
+      <main className="flex flex-1 items-center justify-center p-6 py-12">
+        <div className="w-full max-w-lg">
           <div className="mb-8">
-
-            <p className="text-indigo-600 font-semibold text-sm mb-3">
-              GET STARTED
-            </p>
-
-            <h2 className="text-3xl font-bold text-slate-900">
-              Create your account
-            </h2>
-
-            <p className="text-slate-500 mt-3">
-              Set up your organization and start managing procurement.
-            </p>
-
+            <div className="mb-3 flex items-center gap-2 text-sm font-semibold text-indigo-600"><Building2 size={19}/> POWISE ORGANIZATION SETUP</div>
+            <h2 className="text-3xl font-bold text-slate-900">Register your company</h2>
+            <p className="mt-2 text-sm text-slate-500">Create a new organization. If your company already uses PoWise, ask its administrator for a joining link.</p>
           </div>
 
-          <form
-            onSubmit={handleSubmit}
-            className="space-y-5"
-          >
+          <form onSubmit={submit} className="space-y-4">
+            <label className="block text-sm font-medium text-slate-700">Company GSTIN
+              <input name="gstin" value={form.gstin} onChange={update} required maxLength={15} placeholder="15-character GSTIN" className={inputClass}/>
+            </label>
+            <button type="button" onClick={checkCompany} disabled={checking || form.gstin.trim().length !== 15} className="inline-flex items-center gap-2 rounded-lg border border-indigo-200 px-4 py-2 text-sm font-semibold text-indigo-700 hover:bg-indigo-50 disabled:opacity-50"><Search size={16}/>{checking ? "Checking..." : "Check company"}</button>
+            {companyMessage && <div className="rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-800">{companyMessage}</div>}
+            {companyError && <div className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">{companyError}</div>}
 
-            {/* Full Name */}
+            <label className="block text-sm font-medium text-slate-700">Legal / organization name
+              <input name="organizationName" value={form.organizationName} onChange={update} required minLength={2} placeholder="Company's registered name" className={inputClass}/>
+            </label>
+            <label className="block text-sm font-medium text-slate-700">Your full name
+              <input name="name" value={form.name} onChange={update} required minLength={2} placeholder="Full name" className={inputClass}/>
+            </label>
+            <label className="block text-sm font-medium text-slate-700">Work email
+              <input name="email" type="email" value={form.email} onChange={update} required placeholder="you@company.com" className={inputClass}/>
+            </label>
+            <label className="block text-sm font-medium text-slate-700">Password
+              <input name="password" type="password" value={form.password} onChange={update} required minLength={8} placeholder="At least 8 characters" className={inputClass}/>
+            </label>
+            <label className="block text-sm font-medium text-slate-700">Confirm password
+              <input name="confirmPassword" type="password" value={form.confirmPassword} onChange={update} required minLength={8} placeholder="Re-enter password" className={inputClass}/>
+            </label>
 
-            <div>
-
-              <label className="block text-sm font-medium text-slate-700 mb-2">
-                Full name
-              </label>
-
-              <div className="relative">
-
-                <User
-                  size={19}
-                  className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"
-                />
-
-                <input
-                  type="text"
-                  name="name"
-                  value={formData.name}
-                  onChange={handleChange}
-                  placeholder="Enter your full name"
-                  minLength={2}
-                  required
-                  className="w-full pl-12 pr-4 py-3.5 border border-slate-200 rounded-xl outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 transition"
-                />
-
-              </div>
-
-            </div>
-
-            {/* Organization Name */}
-
-            <div>
-
-              <label className="block text-sm font-medium text-slate-700 mb-2">
-                Organization name
-              </label>
-
-              <div className="relative">
-
-                <Building2
-                  size={19}
-                  className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"
-                />
-
-                <input
-                  type="text"
-                  name="organizationName"
-                  value={formData.organizationName}
-                  onChange={handleChange}
-                  placeholder="Enter your company name"
-                  minLength={2}
-                  required
-                  className="w-full pl-12 pr-4 py-3.5 border border-slate-200 rounded-xl outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 transition"
-                />
-
-              </div>
-
-            </div>
-
-            {/* Email */}
-
-            <div>
-
-              <label className="block text-sm font-medium text-slate-700 mb-2">
-                Work email
-              </label>
-
-              <div className="relative">
-
-                <Mail
-                  size={19}
-                  className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"
-                />
-
-                <input
-                  type="email"
-                  name="email"
-                  value={formData.email}
-                  onChange={handleChange}
-                  placeholder="you@company.com"
-                  required
-                  className="w-full pl-12 pr-4 py-3.5 border border-slate-200 rounded-xl outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 transition"
-                />
-
-              </div>
-
-            </div>
-
-            {/* Password */}
-
-            <div>
-
-              <label className="block text-sm font-medium text-slate-700 mb-2">
-                Password
-              </label>
-
-              <div className="relative">
-
-                <Lock
-                  size={19}
-                  className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"
-                />
-
-                <input
-                  type={showPassword ? "text" : "password"}
-                  name="password"
-                  value={formData.password}
-                  onChange={handleChange}
-                  placeholder="Create a password"
-                  minLength={8}
-                  required
-                  className="w-full pl-12 pr-12 py-3.5 border border-slate-200 rounded-xl outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 transition"
-                />
-
-                <button
-                  type="button"
-                  onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400"
-                >
-                  {showPassword ? (
-                    <EyeOff size={19} />
-                  ) : (
-                    <Eye size={19} />
-                  )}
-                </button>
-
-              </div>
-
-              <p className="text-xs text-slate-400 mt-2">
-                Password must contain at least 8 characters.
-              </p>
-
-            </div>
-
-            {/* Confirm Password */}
-
-            <div>
-
-              <label className="block text-sm font-medium text-slate-700 mb-2">
-                Confirm password
-              </label>
-
-              <div className="relative">
-
-                <Lock
-                  size={19}
-                  className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"
-                />
-
-                <input
-                  type={showConfirmPassword ? "text" : "password"}
-                  name="confirmPassword"
-                  value={formData.confirmPassword}
-                  onChange={handleChange}
-                  placeholder="Confirm your password"
-                  required
-                  className="w-full pl-12 pr-12 py-3.5 border border-slate-200 rounded-xl outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 transition"
-                />
-
-                <button
-                  type="button"
-                  onClick={() =>
-                    setShowConfirmPassword(!showConfirmPassword)
-                  }
-                  className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400"
-                >
-                  {showConfirmPassword ? (
-                    <EyeOff size={19} />
-                  ) : (
-                    <Eye size={19} />
-                  )}
-                </button>
-
-              </div>
-
-            </div>
-
-            {/* Error Message */}
-
-            {error && (
-              <div className="bg-red-50 border border-red-200 text-red-600 text-sm rounded-xl px-4 py-3">
-                {error}
-              </div>
-            )}
-
-            {/* Submit Button */}
-
-            <button
-              type="submit"
-              disabled={loading}
-              className="w-full bg-indigo-600 hover:bg-indigo-700 disabled:bg-indigo-400 disabled:cursor-not-allowed text-white py-3.5 rounded-xl font-semibold flex items-center justify-center gap-2 transition shadow-lg shadow-indigo-200"
-            >
-              {loading ? "Creating account..." : "Create Account"}
-
-              {!loading && <ArrowRight size={19} />}
-            </button>
-
+            {error && <div role="alert" className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">{error}</div>}
+            <button type="submit" disabled={loading || !checked || Boolean(companyError)} className="w-full rounded-xl bg-indigo-600 px-5 py-3.5 font-semibold text-white hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50">{loading ? "Creating organization..." : "Create organization & Admin account"}</button>
           </form>
-
-          {/* Login Link */}
-
-          <p className="text-center text-sm text-slate-500 mt-7">
-
-            Already have an account?
-
-            <Link
-              to="/login"
-              className="text-indigo-600 font-semibold ml-1 hover:text-indigo-800"
-            >
-              Sign in
-            </Link>
-
-          </p>
-
-          <div className="flex items-center justify-center gap-2 text-xs text-slate-400 mt-9">
-            <ShieldCheck size={15} />
-
-            Your organization data stays protected.
-          </div>
-
+          <p className="mt-6 text-center text-sm text-slate-500">Already have an account? <Link to="/login" className="font-semibold text-indigo-600 hover:underline">Sign in</Link></p>
+          <p className="mt-4 text-xs leading-5 text-slate-400">Note: This first release checks GSTIN format and whether the GSTIN is already registered on PoWise. It does not retrieve or certify official GST registration details.</p>
         </div>
-
-      </div>
-
+      </main>
     </div>
   );
 }
-
-export default Register;
