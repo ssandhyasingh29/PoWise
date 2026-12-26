@@ -8,7 +8,6 @@ The system combines AI-powered document extraction, automated three-way reconcil
 
 Live Application: https://athletic-possibility-production-ab3c42e7.up.railway.app
 
-GitHub Repository: https://github.com/ssandhyasingh29/PoWise
 
 ⸻
 
