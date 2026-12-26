@@ -214,7 +214,7 @@ Further improvements and integrations are planned.
 
 Developed as an independent full-stack development project.
 
-GitHub: https://github.com/ssandhyasingh29
+
 
 ⸻
 
